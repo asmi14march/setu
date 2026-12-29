@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SetuScan</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#17303d">
+<link rel="stylesheet" href="style.css"></head><body><div class="sim" id="sim" hidden>SIMULATED DATA. Not a real bridge.</div>
+<header><div class="in"><h1>SetuScan</h1><button id="new">New survey</button></div></header><div class="deck"><svg id="bridge" role="group" aria-label="Spans"></svg></div>
+<main>
+<section id="setup"><h2>Set up the survey</h2><p class="m">Compare spans of the same length and design. Work only where the public or your permit allows.</p>
+<label for="name">Bridge or model name</label><input id="name" maxlength="80"><div class="two"><div><label for="count">Number of similar spans</label><input id="count" type="number" min="4" max="20" value="4" inputmode="numeric"></div><div><label for="dur">Recording time</label><select id="dur"><option value="30">30 s (model)</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option></select></div></div>
+<div class="two"><div><label for="lo">Lowest pitch (Hz)</label><input id="lo" type="number" value="1" min="0.3" max="10" step="0.1"></div><div><label for="hi">Highest pitch (Hz)</label><input id="hi" type="number" value="25" min="3" max="45"></div></div>
+<button class="p" id="start">Start survey</button><div class="r"><button id="demo">Try with simulated data</button></div></section>
+<section id="rec" hidden><h2 id="rt"></h2><p id="rs" role="status"></p><div class="big" id="clock" hidden></div><canvas id="live" hidden></canvas>
+<button class="p" id="go">Record</button><div class="r"><button id="stop" hidden>Cancel</button><label id="imp" style="margin:0"><button id="csvb" type="button">Import CSV</button><input id="csv" type="file" accept=".csv,text/csv" hidden></label></div></section>
+<section id="last" hidden><h2 id="lt"></h2><div class="big" id="lf"></div><p id="lu" class="m"></p><div id="li"></div><canvas id="spec"></canvas><div class="r np"><button id="undo">Delete this recording</button></div></section>
+<section id="res" hidden><h2 id="vt"></h2><p id="vd"></p><div id="vw"></div><div style="overflow-x:auto"><table id="tb"></table></div><p class="m" id="vn"></p><p class="m">This ranks spans for inspection. It cannot show that a bridge is safe, and it can miss cracks, foundation faults, or damage that affects every span.</p><div class="r np"><button id="print">Print or save PDF</button><button id="exp">Export data</button></div></section>
+</main><script src="core.js"></script><script src="app.js"></script></body></html>
